@@ -12,3 +12,9 @@ def test_attenuation():
     x=np.sin(2*np.pi*200*t)
     for y in filters(x,1000,100):
         assert np.std(y[500:]) < 0.1
+
+def test_dc_and_nyquist():
+    f,a=spectrum(np.ones(8),8)
+    assert np.isclose(a[0],1) and np.allclose(a[1:],0)
+    f,a=spectrum((-1.)**np.arange(8),8)
+    assert f[-1]==4 and np.isclose(a[-1],1)
